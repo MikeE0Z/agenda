@@ -1,38 +1,36 @@
 <?php
 /**
- * @author    Bartolomé Sintes Marco - bartolome.sintes+mclibre@gmail.com
- * @license   https://www.gnu.org/licenses/agpl-3.0.txt AGPL 3 or later
- * @link      https://www.mclibre.org
+ * Archivo de configuración para el entorno de producción en Ubuntu Server.
  */
 
-// OPCIONES DISPONIBLES PARA EL ADMINISTRADOR DE LA APLICACIÓN
+// Se crea el array de configuración global
+$cfg = [];
 
-// Base de datos utilizada por la aplicación
+// --- CONFIGURACIÓN DE LA BASE DE DATOS ---
 
-$cfg["dbMotor"] = SQLITE;                                   // Valores posibles: MYSQL o SQLITE
+// Se define el motor como MYSQL.
+define("MYSQL", 1);
+define("SQLITE", 2);
+$cfg["dbMotor"] = MYSQL;
 
-// Configuración para SQLite
+// --- Configuración para MySQL en el Servidor ---
 
-$cfg["sqliteDatabase"] = "/tmp/iaw-agenda.sqlite";          // Ubicación de la base de datos
+// 'localhost' es correcto porque la base de datos y el servidor web
+// están en la misma máquina virtual.
+$cfg["mysqlHost"]     = "mysql:host=localhost";
+$cfg["mysqlUser"]     = "root";
+$cfg["mysqlPassword"] = "123";
+$cfg["mysqlDatabase"] = "Agenda";
 
-// Configuración para MySQL
 
-$cfg["mysqlHost"]     = "mysql:host=localhost";             // Nombre de host
-$cfg["mysqlUser"]     = "iaw_agenda";                       // Nombre de usuario
-$cfg["mysqlPassword"] = "";                                 // Contraseña de usuario
-$cfg["mysqlDatabase"] = "iaw_agenda";                       // Nombre de la base de datos
+// --- Configuración de la tabla Personas ---
 
-// Configuración de la tabla Personas
+$cfg["dbPersonasTamNombre"]   = 40;
+$cfg["dbPersonasTamApellidos"]= 60;
+$cfg["dbPersonasTamTelefono"] = 10;
+$cfg["dbPersonasTamCorreo"]   = 50;
+$cfg["dbPersonasMaxReg"]      = 20;
 
-$cfg["dbPersonasTamNombre"]    = 40;                        // Tamaño de la columna Personas > Nombre
-$cfg["dbPersonasTamApellidos"] = 60;                        // Tamaño de la columna Personas > Apellidos
-$cfg["dbPersonasTamTelefono"]  = 10;                        // Tamaño de la columna Personas > Teléfono
-$cfg["dbPersonasTamCorreo"]    = 50;                        // Tamaño de la columna Personas > Correo
+// --- Método de envío de formularios ---
 
-// Número máximo de registros en las tablas
-
-$cfg["dbPersonasMaxReg"] = 20;                              // Número máximo de registros en la tabla Personas
-
-// Método de envío de formularios
-
-$cfg["formMethod"] = "get";                                 // Valores posibles: get o post
+$cfg["formMethod"] = "get";
